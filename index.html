@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talento Sénior | Empleabilidad Sénior y Reinvención Profesional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F2537;
+            --primary-light: #1A3A52;
+            --accent: #C8963E;
+            --accent-hover: #B0802F;
+            --bg-light: #F7F8FA;
+            --bg-programs: #4A2E1B;
+            --bg-beige: #F3ECE0;
+            --border-beige: #E3D7C3;
+            --bg-white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #5A6778;
+            --border: #E2E8F0;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(15, 37, 55, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--primary);
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navegación */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(243, 236, 224, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-beige);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 28px;
+            background-color: var(--border-beige);
+        }
+
+        .header-logo {
+            height: 26px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-hover);
+        }
+
+        .nav-links a.btn-primary,
+        .nav-links a.btn-primary:hover {
+            color: #FFFFFF;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+        }
+
+        .btn-outline:hover {
+            background: #FFFFFF;
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #FFFFFF;
+            padding: 96px 0 84px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(200, 150, 62, 0.2);
+            color: #F4CE8A;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            color: #FFFFFF;
+            font-size: clamp(2.2rem, 4vw, 3.25rem);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            font-size: 1.12rem;
+            margin-bottom: 32px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius);
+            padding: 32px;
+            backdrop-filter: blur(6px);
+        }
+
+        .stat-item {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #F4CE8A;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.92rem;
+            color: #E2E8F0;
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 84px 0;
+        }
+
+        section[id] {
+            scroll-margin-top: 76px;
+        }
+
+        .section-alt {
+            background-color: var(--bg-light);
+        }
+
+        .unified-gradient-wrapper {
+            background: linear-gradient(180deg, #5C534A 0%, #484038 100%);
+        }
+
+        .hero,
+        #propuesta,
+        #programas,
+        #testimonios {
+            background: transparent;
+            color: var(--text-dark);
+            border-top: none;
+            border-bottom: none;
+        }
+
+        .hero h1,
+        #propuesta .section-header h2,
+        #programas .section-header h2,
+        #testimonios .section-header h2 {
+            color: #FFFFFF;
+        }
+
+        .hero p,
+        #propuesta .section-header p,
+        #programas .section-header p,
+        #testimonios .section-header p {
+            color: #E8DDD3;
+        }
+
+        .hero .hero-badge {
+            background: rgba(200, 150, 62, 0.25);
+            color: #F4CE8A;
+        }
+
+        .hero .btn-outline {
+            border-color: #FFFFFF;
+            color: #FFFFFF;
+        }
+
+        .hero .btn-outline:hover {
+            background: #FFFFFF;
+            color: var(--primary);
+        }
+
+        .hero .hero-card {
+            background: #F2EBE0;
+            border: 1px solid var(--border-beige);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        }
+
+        .hero .stat-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero .stat-number {
+            color: var(--accent);
+        }
+
+        .hero .stat-label {
+            color: var(--text-muted);
+        }
+
+        #propuesta .card,
+        #testimonios .testimonial-card {
+            background: #F2EBE0;
+            border-color: var(--border-beige);
+            color: var(--text-dark);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        #programas .service-card {
+            background: #F2EBE0;
+            border: 1px solid var(--border-beige);
+            border-left: 6px solid #D4A037;
+            color: var(--text-dark);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .programs-section {
+            background: transparent;
+            border-top: none;
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.85rem, 3vw, 2.5rem);
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Pilares / Valor */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(200, 150, 62, 0.14);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* Programas / Servicios */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .service-arrow-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(200, 150, 62, 0.14);
+            color: var(--accent-hover);
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .service-arrow-link:hover {
+            background: var(--accent);
+            color: #FFFFFF;
+            transform: translateX(3px);
+        }
+
+        .service-arrow-link svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: var(--text-dark);
+            font-size: 0.93rem;
+        }
+
+        .service-card ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Bolsa de Trabajo - Óvalo Giratorio */
+        .jobs-section {
+            background: linear-gradient(180deg, var(--primary) 0%, #143046 100%);
+            color: #FFFFFF;
+            overflow: hidden;
+            padding: 90px 0 96px;
+        }
+
+        .jobs-section .section-header h2 {
+            color: #FFFFFF;
+        }
+
+        .jobs-section .section-header p {
+            color: #CBD5E1;
+        }
+
+        .oval-stage {
+            position: relative;
+            height: 430px;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        .oval-stage::before {
+            content: "";
+            position: absolute;
+            width: min(880px, 92vw);
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(200, 150, 62, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .oval-track-visual {
+            display: none;
+        }
+
+        .oval-center-badge {
+            position: absolute;
+            transform: translateY(-28px);
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: rgba(200, 150, 62, 0.14);
+            border: 1px solid rgba(244, 206, 138, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .oval-center-badge strong {
+            font-family: 'Playfair Display', serif;
+            color: #F4CE8A;
+            font-size: 1.2rem;
+            line-height: 1.15;
+        }
+
+        .oval-center-badge span {
+            font-size: 0.72rem;
+            color: #CBD5E1;
+            margin-top: 4px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .job-orbit-card {
+            position: absolute;
+            width: 246px;
+            height: 164px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            background: #FFFFFF;
+            color: var(--text-dark);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 12px 28px rgba(6, 18, 29, 0.28);
+            border: 1px solid rgba(15, 37, 55, 0.08);
+            border-top: 4px solid var(--accent);
+            cursor: pointer;
+            user-select: none;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+            will-change: transform, opacity;
+        }
+
+        .job-orbit-card.is-front {
+            border-color: rgba(200, 150, 62, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+        }
+
+        .job-orbit-card:hover {
+            box-shadow: 0 18px 42px rgba(200, 150, 62, 0.35);
+        }
+
+        .job-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-hover);
+            background: rgba(200, 150, 62, 0.14);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .job-orbit-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .job-company {
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .job-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+        }
+
+
+
+        .job-orbit-card .job-tag {
+            align-self: flex-start;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .job-orbit-card h3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.45em;
+        }
+
+        .job-orbit-card .job-company {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+
+        .job-orbit-card .job-meta {
+            margin-top: auto;
+        }
+
+        .job-orbit-card.expanded {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) scale(1) !important;
+            width: min(460px, 90vw) !important;
+            height: auto !important;
+            min-height: 280px;
+            display: block !important;
+            overflow: visible !important;
+            padding: 28px !important;
+            z-index: 1001 !important;
+            opacity: 1 !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+            cursor: default !important;
+            transition: transform 0.25s ease, opacity 0.25s ease !important;
+        }
+
+        .job-orbit-card.expanded h3 {
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .job-orbit-card.expanded .job-company {
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .job-details-extra {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .job-orbit-card.expanded .job-details-extra {
+            display: block;
+        }
+
+        .job-orbit-card.expanded .job-meta {
+            margin-top: 12px;
+        }
+
+        .job-orbit-card.expanded .job-meta span:last-child {
+            display: none;
+        }
+
+        .job-close-btn {
+            display: none;
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #F1F5F9;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 1rem;
+            color: var(--primary);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .job-close-btn:hover {
+            background: #E2E8F0;
+        }
+
+        .job-orbit-card.expanded .job-close-btn {
+            display: flex;
+        }
+
+        .job-apply-btn {
+            margin-top: 16px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .job-extra-list {
+            list-style: none;
+            margin: 10px 0 0;
+            padding: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .job-extra-list li {
+            margin-bottom: 5px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .job-extra-list li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .job-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 38, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+        }
+
+
+        .job-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(460px, 90vw);
+            background: #FFFFFF;
+            color: var(--text-dark);
+            border-radius: 14px;
+            padding: 28px;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+
+        .job-modal.active {
+            display: block;
+        }
+
+        .job-modal h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+            padding-right: 28px;
+        }
+
+        .job-modal .job-company {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .job-modal .job-details-extra {
+            display: block;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .job-modal .job-close-btn {
+            display: flex;
+        }
+
+        .job-modal .job-meta {
+            margin-top: 12px;
+        }
+
+        .job-modal .job-meta span:last-child {
+            display: none;
+        }
+
+        .job-modal-nav {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .job-modal-counter {
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .job-modal-nav-btn {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            padding: 0;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .job-modal-nav-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.6;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .job-modal-nav-btn:hover:not(:disabled) {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .job-modal-nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .job-overlay.active {
+            display: block;
+        }
+
+
+        .jobs-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            max-width: 960px;
+            margin: -24px auto 34px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 175px;
+        }
+
+        .filter-group label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #F4CE8A;
+            font-weight: 600;
+        }
+
+        .filter-select {
+            appearance: none;
+            background: rgba(15, 37, 55, 0.85);
+            color: #FFFFFF;
+            border: 1px solid rgba(244, 206, 138, 0.35);
+            border-radius: 8px;
+            padding: 9px 32px 9px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F4CE8A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .filter-select:hover,
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: rgba(15, 37, 55, 1);
+        }
+
+        .filter-reset-btn {
+            margin-top: 18px;
+            background: transparent;
+            color: #CBD5E1;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-reset-btn:hover {
+            color: #FFFFFF;
+            border-color: var(--accent);
+            background: rgba(200, 150, 62, 0.2);
+        }
+
+        .filter-count {
+            width: 100%;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #CBD5E1;
+            margin-top: 2px;
+        }
+
+        .filter-count strong {
+            color: #F4CE8A;
+        }
+
+        .job-orbit-card.is-filtered-out {
+            display: none !important;
+        }
+
+        .no-results-msg {
+            display: none;
+            text-align: center;
+            padding: 28px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed rgba(244, 206, 138, 0.4);
+            border-radius: 14px;
+            color: #E2E8F0;
+            max-width: 440px;
+            z-index: 5;
+        }
+
+        .no-results-msg.active {
+            display: block;
+        }
+
+        .no-results-msg strong {
+            display: block;
+            color: #F4CE8A;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .oval-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .oval-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #94A3B8;
+            margin-top: 10px;
+        }
+
+
+        /* Formación Digital Sénior */
+        .digital-section {
+            background-color: #F4F5F6;
+            border-top: 1px solid #E2E6EA;
+            border-bottom: 1px solid #E2E6EA;
+        }
+
+        .digital-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .digital-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-beige);
+            border-top: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-top-color 0.25s ease;
+        }
+
+        .digital-card:hover {
+            transform: translateY(-4px);
+            border-top-color: var(--accent);
+        }
+
+        .digital-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-hover);
+            background: rgba(200, 150, 62, 0.14);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .digital-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .digital-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .digital-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: auto;
+        }
+
+        /* Testimonios - Carrusel horizontal en óvalos */
+        #testimonios {
+            overflow: hidden;
+        }
+
+        .testimonials-marquee {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 18px 0 28px;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 30px;
+            width: max-content;
+            animation: testimonialsScroll 230s linear infinite;
+            will-change: transform;
+        }
+
+        .testimonials-marquee:hover .testimonials-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes testimonialsScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .testimonial-card {
+            flex: 0 0 auto;
+            width: 400px;
+            height: 265px;
+            background: #F2EBE0;
+            border: 1px solid var(--border-beige);
+            border-radius: 50%;
+            padding: 40px 52px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            line-height: 1.48;
+        }
+
+        .author {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.96rem;
+        }
+
+        .role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .testimonials-hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #E8DDD3;
+            margin-top: 8px;
+        }
+
+        /* Contacto */
+        #contacto {
+            background-color: #F4F5F6;
+            border-top: 1px solid #E2E6EA;
+            border-bottom: 1px solid #E2E6EA;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: transparent;
+            color: var(--text-dark);
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-form {
+            background: transparent;
+            border: none;
+            padding: 0;
+            border-radius: 0;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #E6F4EA;
+            color: #1E6B3A;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #0A1926;
+            color: #94A3B8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #F4CE8A;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .grid-3,
+            .grid-2,
+            .digital-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                padding: 0;
+            }
+
+            .oval-stage {
+                height: 340px;
+            }
+
+            .oval-track-visual {
+                width: 92vw;
+                height: 130px;
+            }
+
+            .job-orbit-card {
+                width: 198px;
+                height: 146px;
+                padding: 12px 14px;
+            }
+
+            .oval-center-badge {
+                width: 110px;
+                height: 110px;
+            }
+
+            .testimonial-card {
+                width: 310px;
+                height: 230px;
+                padding: 32px 36px;
+            }
+
+            .quote {
+                font-size: 0.82rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: var(--bg-beige);
+                flex-direction: column;
+                padding: 24px;
+                border-bottom: 1px solid var(--border-beige);
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Nuevas tarjetas de Itinerarios Oficiales */
+        .itinerary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+
+        .itinerary-card {
+            position: relative;
+            border-radius: 18px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .itinerary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .itinerary-card--light {
+            background: #FFFFFF;
+            border: 1px solid var(--border-beige);
+            box-shadow: 0 14px 34px rgba(15, 37, 55, 0.08);
+            color: var(--text-dark);
+        }
+
+        .itinerary-card--light::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .itinerary-card--featured {
+            background: linear-gradient(145deg, var(--primary) 0%, #17364F 100%);
+            border: 1px solid rgba(200, 150, 62, 0.4);
+            box-shadow: 0 18px 40px rgba(15, 37, 55, 0.22);
+            color: #FFFFFF;
+        }
+
+        .itinerary-card--featured::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent) 0%, #F4CE8A 100%);
+        }
+
+        .itinerary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .itinerary-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .itinerary-card--light .itinerary-eyebrow {
+            background: rgba(15, 37, 55, 0.07);
+            color: var(--primary);
+        }
+
+        .itinerary-card--featured .itinerary-eyebrow {
+            background: rgba(200, 150, 62, 0.22);
+            color: #F4CE8A;
+        }
+
+        .itinerary-level {
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .itinerary-card--light .itinerary-level {
+            color: var(--accent-hover);
+        }
+
+        .itinerary-card--featured .itinerary-level {
+            color: #CBD5E1;
+        }
+
+        .itinerary-card h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+        }
+
+        .itinerary-card--light h3 {
+            color: var(--primary);
+        }
+
+        .itinerary-card--featured h3 {
+            color: #FFFFFF;
+        }
+
+        .itinerary-desc {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            margin-bottom: 26px;
+        }
+
+        .itinerary-card--light .itinerary-desc {
+            color: var(--text-muted);
+        }
+
+        .itinerary-card--featured .itinerary-desc {
+            color: #CBD5E1;
+        }
+
+        .itinerary-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .metric-tile {
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .itinerary-card--light .metric-tile {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+        }
+
+        .itinerary-card--featured .metric-tile {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .metric-value {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .itinerary-card--light .metric-value {
+            color: var(--primary);
+        }
+
+        .itinerary-card--featured .metric-value {
+            color: #F4CE8A;
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .itinerary-card--light .metric-label {
+            color: var(--text-muted);
+        }
+
+        .itinerary-card--featured .metric-label {
+            color: #CBD5E1;
+        }
+
+        .itinerary-footer {
+            margin-top: 22px;
+            padding-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid transparent;
+        }
+
+        .itinerary-card--light .itinerary-footer {
+            border-top-color: var(--border);
+        }
+
+        .itinerary-card--featured .itinerary-footer {
+            border-top-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .itinerary-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .itinerary-link:hover {
+            transform: translateX(3px);
+        }
+
+        .itinerary-card--light .itinerary-link {
+            color: var(--accent-hover);
+        }
+
+        .itinerary-card--featured .itinerary-link {
+            color: #F4CE8A;
+        }
+
+        @media (max-width: 900px) {
+            .itinerary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Nuevo formato editorial horizontal para Itinerarios Oficiales */
+        .itinerary-showcase {
+            border-top: 2px solid var(--primary);
+            margin-bottom: 52px;
+        }
+
+        .itinerary-row {
+            display: grid;
+            grid-template-columns: 1.05fr 1.6fr auto;
+            gap: 32px;
+            align-items: center;
+            padding: 36px 8px;
+            border-bottom: 1px solid var(--border-beige);
+            transition: background-color 0.25s ease;
+        }
+
+        .itinerary-row:hover {
+            background-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .itinerary-row--highlight {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .itinerary-row-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-hover);
+            margin-bottom: 8px;
+        }
+
+        .itinerary-row-header h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+            line-height: 1.15;
+        }
+
+        .itinerary-row-sub {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .itinerary-row-desc {
+            font-size: 0.96rem;
+            color: var(--text-dark);
+            line-height: 1.55;
+            margin-bottom: 20px;
+            max-width: 580px;
+        }
+
+        .itinerary-row-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+
+        .stat-inline {
+            display: flex;
+            flex-direction: column;
+            padding-left: 14px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .stat-inline-val {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .stat-inline-lbl {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .btn-link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary);
+            padding: 10px 18px;
+            border: 1.5px solid var(--primary);
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+        }
+
+        .btn-link-arrow:hover {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            transform: translateX(2px);
+        }
+
+        @media (max-width: 900px) {
+            .itinerary-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 28px 4px;
+            }
+
+            .itinerary-row-cta {
+                justify-self: start;
+            }
+
+            .itinerary-row-stats {
+                gap: 18px 24px;
+            }
+        }
+        /* Formato de Pestañas Interactivas para Itinerarios Oficiales */
+        .itinerary-tabs-wrapper {
+            margin-bottom: 52px;
+        }
+
+        .itinerary-tabs-nav {
+            display: flex;
+            gap: 32px;
+            border-bottom: 2px solid var(--border-beige);
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .itinerary-tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            padding: 12px 4px 16px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            opacity: 0.55;
+            transition: all 0.25s ease;
+        }
+
+        .itinerary-tab-btn:hover {
+            opacity: 0.85;
+        }
+
+        .itinerary-tab-btn.active {
+            opacity: 1;
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-hover);
+        }
+
+        .tab-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .itinerary-tab-panel {
+            display: none;
+            animation: fadeInTab 0.3s ease;
+        }
+
+        .itinerary-tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 8px 0 24px;
+        }
+
+        .tab-panel-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            background: rgba(15, 37, 55, 0.08);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .tab-panel-text h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.1rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .tab-panel-text p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 540px;
+        }
+
+        .tab-panel-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 32px;
+            border-left: 2px solid var(--accent);
+            padding-left: 32px;
+        }
+
+        .tab-metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tab-metric-num {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.05;
+        }
+
+        .tab-metric-lbl {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .tab-panel-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .tab-panel-metrics {
+                border-left: none;
+                border-top: 2px solid var(--accent);
+                padding-left: 0;
+                padding-top: 24px;
+            }
+
+            .tab-title {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand-group">
+                    <a href="#" class="logo">Talento<span>Sénior</span></a>
+                    <span class="brand-divider" aria-hidden="true"></span>
+                    <a href="#" aria-label="Fundació PIMEC">
+                        <img src="data:image/png;base64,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" alt="Fundació PIMEC" class="header-logo">
+                    </a>
+                </div>
+                <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#bolsa" onclick="closeMenu()">Bolsa de Trabajo</a></li>
+                    <li><a href="#formacion-digital" onclick="closeMenu()">Formación Digital</a></li>
+                    <li><a href="#reinvencion" onclick="closeMenu()">Reinvención Sénior</a></li>
+                    <li><a href="#contacto" class="btn btn-primary" onclick="closeMenu()">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bolsa de Trabajo en Óvalo Giratorio -->
+        <section id="bolsa" class="jobs-section">
+            <div class="container">
+                <div style="text-align: right; margin-bottom: 64px;">
+                    <span class="hero-badge" style="margin-bottom: 0;">Talento Sénior y Conexión Empresarial</span>
+                </div>
+                <h1 style="color: #FFFFFF; font-size: clamp(2.4rem, 5.2vw, 4.2rem); line-height: 1.15; text-align: center; width: 100%; max-width: 100%; margin: 0 0 96px;">Tu experiencia es tu mayor ventaja competitiva</h1>
+                <div class="section-header" style="text-align: left; max-width: 100%; margin: 0 0 42px;">
+                    <h2>Bolsa de Trabajo Sénior</h2>
+                    <p>Explora 54 vacantes diseñadas para profesionales que aportan criterio, experiencia y resultados desde el primer día.</p>
+                </div>
+
+                <div class="jobs-filters" aria-label="Filtros de ofertas de trabajo">
+                    <div class="filter-group">
+                        <label for="filterModalidad">Modalidad</label>
+                        <select id="filterModalidad" class="filter-select" onchange="applyFilters()">
+                            <option value="">Todas</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="Presencial">Presencial</option>
+                            <option value="Remoto">Remoto</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterSector">Sector</label>
+                        <select id="filterSector" class="filter-select" onchange="applyFilters()">
+                            <option value="">Todos los sectores</option>
+                            <option value="Comercial y Marketing">Comercial y Marketing</option>
+                            <option value="Consultoría y Dirección">Consultoría y Dirección</option>
+                            <option value="Energía y Sostenibilidad">Energía y Sostenibilidad</option>
+                            <option value="Finanzas y Contabilidad">Finanzas y Contabilidad</option>
+                            <option value="Industria y Operaciones">Industria y Operaciones</option>
+                            <option value="Legal y Compliance">Legal y Compliance</option>
+                            <option value="Logística y Compras">Logística y Compras</option>
+                            <option value="RR. HH. y Formación">RR. HH. y Formación</option>
+                            <option value="Salud y Farma">Salud y Farma</option>
+                            <option value="Tecnología y Digital">Tecnología y Digital</option>
+                            <option value="Tercer Sector">Tercer Sector</option>
+                            <option value="Turismo y Eventos">Turismo y Eventos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterUbicacion">Ubicación</label>
+                        <select id="filterUbicacion" class="filter-select" onchange="applyFilters()">
+                            <option value="">Todas las ubicaciones</option>
+                            <option value="Barcelona">Barcelona</option>
+                            <option value="Bilbao">Bilbao</option>
+                            <option value="España (Remoto)">España (Remoto)</option>
+                            <option value="Huelva">Huelva</option>
+                            <option value="Madrid">Madrid</option>
+                            <option value="Murcia">Murcia</option>
+                            <option value="Málaga">Málaga</option>
+                            <option value="Navarra">Navarra</option>
+                            <option value="Palma">Palma</option>
+                            <option value="Sevilla">Sevilla</option>
+                            <option value="Valencia">Valencia</option>
+                            <option value="Zaragoza">Zaragoza</option>
+                        </select>
+                    </div>
+                    <button type="button" class="filter-reset-btn" onclick="resetFilters()">Limpiar filtros</button>
+                    <div class="filter-count" id="filterCount">Mostrando <strong>54</strong> de 54 oportunidades activas</div>
+                </div>
+
+                <div class="oval-stage" id="ovalStage">
+                    <div class="no-results-msg" id="noResultsMsg">
+                        <strong>No hay ofertas con esta combinación</strong>
+                        Prueba a cambiar o limpiar los filtros para ver más oportunidades sénior.
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Industria y Operaciones" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Operaciones</h3>
+                        <div class="job-company">Grupo Industrial Norte · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Lidera la optimización de planta, cadena de suministro y gestión de equipos multidisciplinares en un grupo en expansión.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 65.000€ – 78.000€ + variable</li>
+                                <li><strong>Requisitos clave:</strong> Dirección de 40+ personas y KPIs de eficiencia.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Operaciones', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Finanzas y Contabilidad" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Remoto</span>
+                        <h3>Interim CFO</h3>
+                        <div class="job-company">ScaleUp FinTech · España</div>
+                        <div class="job-details-extra">
+                            <p>Acompañamiento financiero estratégico durante ronda de inversión Serie B, control de tesorería y reporting a consejo.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Tarifa diaria competitiva</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia previa en levantamiento de capital.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Interim CFO', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>6–12 meses</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="RR. HH. y Formación" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Jornada Flexible</span>
+                        <h3>Consultor/a Sénior de RR. HH.</h3>
+                        <div class="job-company">People & Culture Lab · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Diseño de planes de carrera, retención de talento intergeneracional y transformación cultural para medianas empresas.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 48.000€ – 56.000€</li>
+                                <li><strong>Requisitos clave:</strong> Sólida experiencia en consultoría y gestión del cambio.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Consultor/a Sénior de RR. HH.', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Híbrido</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Tecnología y Digital" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Project Manager Transformación</h3>
+                        <div class="job-company">Soluciones Digitales 360</div>
+                        <div class="job-details-extra">
+                            <p>Gestión integral de proyectos de digitalización ERP/CRM, coordinación de proveedores y seguimiento de hitos clave.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 52.000€ – 60.000€</li>
+                                <li><strong>Requisitos clave:</strong> Certificación PMP o Agile muy valorable.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Project Manager Transformación', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Comercial y Marketing" data-ubicacion="Valencia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Responsable Comercial B2B</h3>
+                        <div class="job-company">Energía Verde Ibérica · Valencia</div>
+                        <div class="job-details-extra">
+                            <p>Apertura de grandes cuentas industriales en el sector renovable y consolidación de la cartera actual en la zona de Levante.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 45.000€ + comisiones</li>
+                                <li><strong>Requisitos clave:</strong> Red de contactos activa en sector industrial o energético.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable Comercial B2B', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Seniority +45</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Consultoría y Dirección" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Part-time · Online</span>
+                        <h3>Mentor/a Ejecutivo de Negocio</h3>
+                        <div class="job-company">Red Emprende Sénior</div>
+                        <div class="job-details-extra">
+                            <p>Sesiones de mentoría quincenales con fundadores de pymes para mejorar su toma de decisiones y modelo comercial.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 120€ – 150€ / sesión</li>
+                                <li><strong>Requisitos clave:</strong> Trayectoria previa como CEO, director/a o empresario/a.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Mentor/a Ejecutivo de Negocio', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Autónomo</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Salud y Farma" data-ubicacion="Bilbao" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Calidad y Procesos</h3>
+                        <div class="job-company">BioSalud Ibérica · Bilbao</div>
+                        <div class="job-details-extra">
+                            <p>Supervisión de normativas ISO, auditorías internas y mejora continua en procesos productivos del sector salud.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 58.000€ – 68.000€</li>
+                                <li><strong>Requisitos clave:</strong> Dominio de ISO 9001 e ISO 13485.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Calidad y Procesos', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="RR. HH. y Formación" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Freelance · Remoto</span>
+                        <h3>Formador/a de Liderazgo</h3>
+                        <div class="job-company">Escuela de Negocios Nova</div>
+                        <div class="job-details-extra">
+                            <p>Impartición de talleres ejecutivos sobre liderazgo sénior, comunicación estratégica y gestión de equipos híbridos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Según programa / horas</li>
+                                <li><strong>Requisitos clave:</strong> Excelentes habilidades pedagógicas y experiencia real.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Formador/a de Liderazgo', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Por proyecto</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Consultoría y Dirección" data-ubicacion="Málaga" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Flexible · Híbrido</span>
+                        <h3>Consejero/a Asesor (Advisory Board)</h3>
+                        <div class="job-company">Pyme Industrial Mediterránea · Málaga</div>
+                        <div class="job-details-extra">
+                            <p>Participación en el consejo asesor trimestral aportando visión externa en crecimiento, financiación y gobernanza.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Retribución anual + dietas</li>
+                                <li><strong>Requisitos clave:</strong> Perfil directivo con experiencia en consejos.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Consejero/a Asesor (Advisory Board)', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Alta dirección</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Logística y Compras" data-ubicacion="Sevilla" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Key Account Manager Sénior</h3>
+                        <div class="job-company">Logística Global Sur · Sevilla</div>
+                        <div class="job-details-extra">
+                            <p>Gestión de cuentas estratégicas internacionales, negociación de contratos marco y fidelización a largo plazo.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 50.000€ – 58.000€ + bonus</li>
+                                <li><strong>Requisitos clave:</strong> Inglés fluido y experiencia en logística o transporte.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Key Account Manager Sénior', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Logística y Compras" data-ubicacion="Zaragoza" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Logística</h3>
+                        <div class="job-company">TransIbérica Express · Zaragoza</div>
+                        <div class="job-details-extra">
+                            <p>Planificación de rutas, gestión de almacenes automatizados y negociación con operadores logísticos nacionales.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 60.000€ – 72.000€</li>
+                                <li><strong>Requisitos clave:</strong> Enfoque en reducción de costes y nivel de servicio.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Logística', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Finanzas y Contabilidad" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Jornada Flexible · Híbrido</span>
+                        <h3>Asesor/a Fiscal y Contable</h3>
+                        <div class="job-company">Despacho Álvarez & Asoc. · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Asesoramiento tributario integral a pymes y autónomos, cierre de ejercicios y planificación fiscal preventiva.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 42.000€ – 50.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia mínima de 8 años en despacho profesional.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Asesor/a Fiscal y Contable', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Seniority +45</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Salud y Farma" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Responsable de Expansión</h3>
+                        <div class="job-company">MedTech Europa · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Identificación de distribuidores y apertura de mercado en Francia, Italia y Portugal para tecnología médica.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 62.000€ + variable</li>
+                                <li><strong>Requisitos clave:</strong> Disponibilidad para viajar puntualmente por Europa.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Expansión', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Inglés C1</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Comercial y Marketing" data-ubicacion="Bilbao" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Dir. Comunicación Corporativa</h3>
+                        <div class="job-company">Fundación Horizonte · Bilbao</div>
+                        <div class="job-details-extra">
+                            <p>Definición del plan de comunicación institucional, relación con medios y posicionamiento de portavoces.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 48.000€ – 55.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en tercer sector o comunicación B2B.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Dir. Comunicación Corporativa', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Finanzas y Contabilidad" data-ubicacion="Murcia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Híbrido</span>
+                        <h3>Controller Financiero Sénior</h3>
+                        <div class="job-company">AgroAlimentos del Sur · Murcia</div>
+                        <div class="job-details-extra">
+                            <p>Control de costes industriales, elaboración de presupuestos anuales y cuadros de mando para dirección general.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 50.000€ – 58.000€</li>
+                                <li><strong>Requisitos clave:</strong> Dominio de Excel avanzado y Power BI.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Controller Financiero Sénior', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Tecnología y Digital" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Head of Customer Success</h3>
+                        <div class="job-company">SaaS B2B Iberia · España</div>
+                        <div class="job-details-extra">
+                            <p>Liderazgo del equipo de posventa y fidelización, asegurando renovaciones y crecimiento de cuentas existentes.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 55.000€ – 65.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia previa en empresas tecnológicas B2B.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Head of Customer Success', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+7 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Logística y Compras" data-ubicacion="Navarra" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Compras</h3>
+                        <div class="job-company">Manufacturas del Ebro · Navarra</div>
+                        <div class="job-details-extra">
+                            <p>Negociación estratégica con proveedores internacionales, optimización de márgenes y gestión de riesgos de suministro.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 56.000€ – 66.000€</li>
+                                <li><strong>Requisitos clave:</strong> Sólida experiencia en negociación industrial.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Compras', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Legal y Compliance" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Part-time · Remoto</span>
+                        <h3>Responsable de Compliance</h3>
+                        <div class="job-company">Grupo Asegurador Central · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Supervisión de cumplimiento normativo, canal ético y prevención de blanqueo de capitales en el grupo.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 38.000€ – 45.000€ (parcial)</li>
+                                <li><strong>Requisitos clave:</strong> Formación jurídica y experiencia en compliance.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Compliance', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Industria y Operaciones" data-ubicacion="Huelva" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Planta</h3>
+                        <div class="job-company">Química Industrial Sur · Huelva</div>
+                        <div class="job-details-extra">
+                            <p>Gestión total de operaciones fabriles, seguridad laboral, mantenimiento preventivo y cumplimiento ambiental.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 70.000€ – 85.000€</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería industrial o química con liderazgo sénior.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Planta', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+15 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Energía y Sostenibilidad" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Remoto</span>
+                        <h3>Consultor/a ESG y Sostenibilidad</h3>
+                        <div class="job-company">Impacto Verde Partners · España</div>
+                        <div class="job-details-extra">
+                            <p>Elaboración de memorias de sostenibilidad, cálculo de huella de carbono y planes de descarbonización para pymes.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Según proyecto</li>
+                                <li><strong>Requisitos clave:</strong> Conocimiento de normativa europea CSRD.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Consultor/a ESG y Sostenibilidad', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Tecnología y Digital" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Arquitecto/a de Soluciones Cloud</h3>
+                        <div class="job-company">TechCore Iberia · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Diseño de arquitecturas escalables en AWS/Azure y mentoría técnica a equipos de desarrollo en clientes enterprise.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 68.000€ – 80.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en migraciones cloud complejas.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Arquitecto/a de Soluciones Cloud', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Turismo y Eventos" data-ubicacion="Palma" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Gerente de Turismo y Eventos</h3>
+                        <div class="job-company">Hoteles Boutique Costa · Palma</div>
+                        <div class="job-details-extra">
+                            <p>Coordinación de congresos, eventos corporativos y estrategia comercial MICE para grupo hotelero independiente.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 46.000€ – 54.000€ + bonus</li>
+                                <li><strong>Requisitos clave:</strong> Inglés y alemán valorables; orientación al cliente.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Gerente de Turismo y Eventos', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Tercer Sector" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Fundación</h3>
+                        <div class="job-company">Fundación Talento Social · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Captación de fondos públicos y privados, alianzas con empresas y gestión del impacto social de los programas.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 55.000€ – 64.000€</li>
+                                <li><strong>Requisitos clave:</strong> Vocación social y red de contactos institucionales.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Fundación', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="RR. HH. y Formación" data-ubicacion="Valencia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Híbrido</span>
+                        <h3>Interim HR Director</h3>
+                        <div class="job-company">Retail Ibérica · Valencia</div>
+                        <div class="job-details-extra">
+                            <p>Reestructuración organizativa, negociación laboral y acompañamiento a mandos intermedios durante fusión.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Tarifa diaria competitiva</li>
+                                <li><strong>Requisitos clave:</strong> Alta capacidad de negociación y temple ejecutivo.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Interim HR Director', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>6 meses</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Consultoría y Dirección" data-ubicacion="Sevilla" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a General Adjunto</h3>
+                        <div class="job-company">Grupo Mercantil Sur · Sevilla</div>
+                        <div class="job-details-extra">
+                            <p>Apoyo directo a dirección general en estrategia corporativa, expansión comercial y coordinación de áreas operativas.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 72.000€ – 88.000€ + bonus</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia previa en comités de dirección y P&L.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a General Adjunto', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+15 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Finanzas y Contabilidad" data-ubicacion="Zaragoza" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a Financiero (CFO)</h3>
+                        <div class="job-company">Industrias Metálicas Ebro · Zaragoza</div>
+                        <div class="job-details-extra">
+                            <p>Gestión integral de financiación bancaria, control presupuestario, tesorería y relación con auditores externos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 68.000€ – 82.000€</li>
+                                <li><strong>Requisitos clave:</strong> Licenciatura en ADE/Economía y dominio de ERP industrial.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a Financiero (CFO)', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Comercial y Marketing" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Remoto</span>
+                        <h3>Interim Sales Director</h3>
+                        <div class="job-company">CloudScale Iberia · España</div>
+                        <div class="job-details-extra">
+                            <p>Profesionalización del proceso de venta B2B enterprise, formación del equipo comercial y cierre de cuentas clave.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Tarifa diaria competitiva</li>
+                                <li><strong>Requisitos clave:</strong> Historial probado escalando ingresos en empresas SaaS.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Interim Sales Director', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>6–9 meses</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Tecnología y Digital" data-ubicacion="Bilbao" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Seguridad (CISO)</h3>
+                        <div class="job-company">Banca Digital Norte · Bilbao</div>
+                        <div class="job-details-extra">
+                            <p>Gobierno de ciberseguridad, cumplimiento de normativa DORA/NIS2 y respuesta ante incidentes críticos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 70.000€ – 85.000€</li>
+                                <li><strong>Requisitos clave:</strong> Certificaciones CISM o CISSP muy valorables.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Seguridad (CISO)', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="RR. HH. y Formación" data-ubicacion="Valencia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Responsable de Relaciones Laborales</h3>
+                        <div class="job-company">Grupo Logístico Levante · Valencia</div>
+                        <div class="job-details-extra">
+                            <p>Negociación de convenios colectivos, interlocución con comités de empresa y gestión de prevención laboral.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 52.000€ – 62.000€</li>
+                                <li><strong>Requisitos clave:</strong> Graduado Social o Derecho con sólida práctica sindical.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Relaciones Laborales', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Industria y Operaciones" data-ubicacion="Murcia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Híbrido</span>
+                        <h3>Consultor/a de Transformación Lean</h3>
+                        <div class="job-company">Planta Alimentaria Sur · Murcia</div>
+                        <div class="job-details-extra">
+                            <p>Implementación de metodología Lean Manufacturing, reducción de mermas y estandarización de procesos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Según proyecto</li>
+                                <li><strong>Requisitos clave:</strong> Certificación Lean Six Sigma Black Belt.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Consultor/a de Transformación Lean', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Salud y Farma" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Director/a de Asuntos Regulatorios</h3>
+                        <div class="job-company">FarmaInnovación · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Gestión de expedientes ante la AEMPS y EMA, farmacovigilancia y asesoramiento regulatorio en lanzamientos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 64.000€ – 76.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia demostrable en industria farmacéutica.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Asuntos Regulatorios', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Legal y Compliance" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Jornada Flexible · Híbrido</span>
+                        <h3>Abogado/a Mercantil Sénior</h3>
+                        <div class="job-company">Bufete Roldán & Asociados · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Asesoramiento en fusiones y adquisiciones (M&A), contratos mercantiles complejos y secretaría de consejos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 62.000€ – 75.000€</li>
+                                <li><strong>Requisitos clave:</strong> Colegiado/a con experiencia en operaciones corporativas.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Abogado/a Mercantil Sénior', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Energía y Sostenibilidad" data-ubicacion="Málaga" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Responsable de Proyectos Renovables</h3>
+                        <div class="job-company">Solares del Sur · Málaga</div>
+                        <div class="job-details-extra">
+                            <p>Tramitación administrativa, permisos de conexión y seguimiento técnico de parques fotovoltaicos en Andalucía.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 54.000€ – 66.000€</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería industrial o de energía; experiencia en desarrollo.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Proyectos Renovables', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Logística y Compras" data-ubicacion="Navarra" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Cadena de Suministro</h3>
+                        <div class="job-company">Distribuciones Navarra · Navarra</div>
+                        <div class="job-details-extra">
+                            <p>Planificación de la demanda, gestión de inventarios multialmacén y optimización del transporte nacional e internacional.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 62.000€ – 74.000€</li>
+                                <li><strong>Requisitos clave:</strong> Dominio de SAP MM/PP y enfoque en eficiencia.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Cadena de Suministro', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Comercial y Marketing" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Marketing Estratégico</h3>
+                        <div class="job-company">Grupo Editorial Horizonte · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Reposicionamiento de marca, estrategia omnicanal y captación de suscripciones B2B y B2C.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 56.000€ – 68.000€</li>
+                                <li><strong>Requisitos clave:</strong> Visión analítica y experiencia liderando equipos creativos.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Marketing Estratégico', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Turismo y Eventos" data-ubicacion="Palma" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Gerente de Operaciones Hoteleras</h3>
+                        <div class="job-company">Hoteles Mediterráneo · Palma</div>
+                        <div class="job-details-extra">
+                            <p>Supervisión de operativa diaria, presupuestos de explotación, estándares de calidad y satisfacción del huésped.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 55.000€ – 66.000€ + bonus</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en hoteles 4*/5* e inglés alto.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Gerente de Operaciones Hoteleras', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Tercer Sector" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Responsable de Captación de Fondos</h3>
+                        <div class="job-company">ONG Impulso Educativo · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Diseño de campañas de fundraising corporativo, alianzas con fundaciones y gestión de subvenciones europeas.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 45.000€ – 54.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en tercer sector y presentación ante comités.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Captación de Fondos', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Tecnología y Digital" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Part-time · Remoto</span>
+                        <h3>CTO Fraccional (Part-Time)</h3>
+                        <div class="job-company">Varios Proyectos Tech · España</div>
+                        <div class="job-details-extra">
+                            <p>Asesoramiento tecnológico a fundadores, definición de arquitectura, selección de equipo y auditoría de código.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Tarifa mensual / retainer</li>
+                                <li><strong>Requisitos clave:</strong> Trayectoria previa como CTO o VP Engineering.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('CTO Fraccional (Part-Time)', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Autónomo</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Industria y Operaciones" data-ubicacion="Huelva" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Mantenimiento Industrial</h3>
+                        <div class="job-company">Metalúrgica Atlántica · Huelva</div>
+                        <div class="job-details-extra">
+                            <p>Planificación de mantenimiento predictivo y preventivo, gestión de contratas y mejora de la disponibilidad de planta.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 58.000€ – 70.000€</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería técnica o superior en mecánica/electricidad.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Mantenimiento Industrial', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+15 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Finanzas y Contabilidad" data-ubicacion="Bilbao" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Auditor/a Interno Sénior</h3>
+                        <div class="job-company">Corporación Industrial Norte · Bilbao</div>
+                        <div class="job-details-extra">
+                            <p>Evaluación de riesgos financieros y operativos, control interno y reporte directo al comité de auditoría.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 54.000€ – 64.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia previa en Big Four o auditoría interna.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Auditor/a Interno Sénior', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="RR. HH. y Formación" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Freelance · Online</span>
+                        <h3>Coach Ejecutivo para Directivos</h3>
+                        <div class="job-company">Academia Lidera+ · España</div>
+                        <div class="job-details-extra">
+                            <p>Acompañamiento individual a mandos intermedios y directores en transición de rol y toma de decisiones.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 140€ – 180€ / sesión</li>
+                                <li><strong>Requisitos clave:</strong> Certificación ICF/AECOP y experiencia corporativa.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Coach Ejecutivo para Directivos', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>Por proyecto</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Comercial y Marketing" data-ubicacion="Sevilla" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Exportación (EMEA)</h3>
+                        <div class="job-company">Bodegas y Agro Sur · Sevilla</div>
+                        <div class="job-details-extra">
+                            <p>Consolidación de distribuidores en Europa y Oriente Medio, gestión de ferias internacionales y presupuestos de venta.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 58.000€ – 72.000€ + variable</li>
+                                <li><strong>Requisitos clave:</strong> Inglés C1 y segundo idioma muy valorable.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Exportación (EMEA)', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Consultoría y Dirección" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Híbrido</span>
+                        <h3>Consultor/a de Gobernanza Familiar</h3>
+                        <div class="job-company">Consejos & Familia · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Mediación, redacción de protocolos familiares y acompañamiento en el relevo generacional de pymes.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Según proyecto</li>
+                                <li><strong>Requisitos clave:</strong> Perfil directivo con alta inteligencia emocional.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Consultor/a de Gobernanza Familiar', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+15 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Energía y Sostenibilidad" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Responsable de Eficiencia Energética</h3>
+                        <div class="job-company">EcoIndustria Iberia · España</div>
+                        <div class="job-details-extra">
+                            <p>Auditorías energéticas en fábricas, proyectos de autoconsumo solar y optimización de tarifas y consumos.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 50.000€ – 60.000€</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería energética o industrial; certificado auditor.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Eficiencia Energética', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Salud y Farma" data-ubicacion="Málaga" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Clínica Privada</h3>
+                        <div class="job-company">Grupo Médico Costa · Málaga</div>
+                        <div class="job-details-extra">
+                            <p>Gestión de cuadro médico, experiencia de paciente, facturación con aseguradoras y rentabilidad del centro.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 56.000€ – 68.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia previa en dirección sanitaria o gerencia.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Clínica Privada', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Tecnología y Digital" data-ubicacion="Madrid" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Remoto</span>
+                        <h3>Data Governance Lead Sénior</h3>
+                        <div class="job-company">FinData Solutions · Madrid</div>
+                        <div class="job-details-extra">
+                            <p>Definición de políticas de calidad del dato, cumplimiento RGPD y coordinación entre negocio y equipos de BI.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 62.000€ – 74.000€</li>
+                                <li><strong>Requisitos clave:</strong> Conocimiento de marcos DAMA y arquitectura de datos.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Data Governance Lead Sénior', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Logística y Compras" data-ubicacion="Zaragoza" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Responsable de Flota y Tráfico</h3>
+                        <div class="job-company">Transportes Central · Zaragoza</div>
+                        <div class="job-details-extra">
+                            <p>Coordinación de 60+ vehículos propios y subcontratados, control de costes de combustible y normativas de tacógrafo.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 46.000€ – 54.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en transporte frigorífico o carga completa.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Flota y Tráfico', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Remoto" data-sector="Legal y Compliance" data-ubicacion="España (Remoto)" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Part-time · Remoto</span>
+                        <h3>Delegado/a de Protección de Datos</h3>
+                        <div class="job-company">Red Sanitaria Segura · España</div>
+                        <div class="job-details-extra">
+                            <p>Supervisión del cumplimiento del RGPD/LOPDGDD, evaluaciones de impacto y formación al personal interno.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 36.000€ – 44.000€ (parcial)</li>
+                                <li><strong>Requisitos clave:</strong> Certificación DPD reconocida por la AEPD.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Delegado/a de Protección de Datos', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Tercer Sector" data-ubicacion="Valencia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Director/a de Proyectos Culturales</h3>
+                        <div class="job-company">Fundación Arte y Ciudad · Valencia</div>
+                        <div class="job-details-extra">
+                            <p>Programación anual de exposiciones, coordinación con instituciones públicas y búsqueda de patrocinios privados.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 48.000€ – 56.000€</li>
+                                <li><strong>Requisitos clave:</strong> Gestión cultural y sólida red institucional.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Proyectos Culturales', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Turismo y Eventos" data-ubicacion="Palma" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Responsable de Convenciones y MICE</h3>
+                        <div class="job-company">Palacio de Congresos Bahía · Palma</div>
+                        <div class="job-details-extra">
+                            <p>Comercialización de espacios para grandes congresos internacionales, coordinación logística y relación con agencias.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 48.000€ – 58.000€ + bonus</li>
+                                <li><strong>Requisitos clave:</strong> Inglés fluido y experiencia en gestión de recintos.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Convenciones y MICE', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Finanzas y Contabilidad" data-ubicacion="Murcia" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Controller de Gestión Industrial</h3>
+                        <div class="job-company">Envases del Mediterráneo · Murcia</div>
+                        <div class="job-details-extra">
+                            <p>Análisis de desviaciones de costes de producción, escandallos y soporte financiero a dirección de planta.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 48.000€ – 56.000€</li>
+                                <li><strong>Requisitos clave:</strong> Experiencia en empresas manufactureras y Power BI.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Controller de Gestión Industrial', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Logística y Compras" data-ubicacion="Barcelona" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Híbrido</span>
+                        <h3>Responsable de Compras Indirectas</h3>
+                        <div class="job-company">Grupo Servicios Iberia · Barcelona</div>
+                        <div class="job-details-extra">
+                            <p>Homologación de proveedores de servicios, licitaciones corporativas y negociación de contratos marco.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 50.000€ – 58.000€</li>
+                                <li><strong>Requisitos clave:</strong> Capacidad analítica y experiencia en negociación B2B.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Responsable de Compras Indirectas', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+8 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Presencial" data-sector="Industria y Operaciones" data-ubicacion="Navarra" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Indefinido · Presencial</span>
+                        <h3>Director/a de Ingeniería de Producto</h3>
+                        <div class="job-company">Maquinaria Precisión · Navarra</div>
+                        <div class="job-details-extra">
+                            <p>Liderazgo del departamento de I+D y diseño mecánico, industrialización de nuevos equipos y patentes.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> 64.000€ – 76.000€</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería industrial o mecánica con experiencia en gestión.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Director/a de Ingeniería de Producto', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+12 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                    <div class="job-orbit-card" data-modalidad="Híbrido" data-sector="Energía y Sostenibilidad" data-ubicacion="Huelva" onclick="openJobCard(this, event)">
+                        <button type="button" class="job-close-btn" aria-label="Cerrar oferta" onclick="closeJobCard(event)">✕</button>
+                        <span class="job-tag">Proyecto · Híbrido</span>
+                        <h3>Asesor/a de Sostenibilidad Agrícola</h3>
+                        <div class="job-company">Cooperativas Verdes · Huelva</div>
+                        <div class="job-details-extra">
+                            <p>Acompañamiento a explotaciones en eficiencia hídrica, certificaciones ecológicas y acceso a fondos PAC.</p>
+                            <ul class="job-extra-list">
+                                <li><strong>Retribución:</strong> Según proyecto</li>
+                                <li><strong>Requisitos clave:</strong> Ingeniería agrónoma o similar con enfoque práctico.</li>
+                            </ul>
+                            <button type="button" class="btn btn-primary job-apply-btn" onclick="applyJob('Asesor/a de Sostenibilidad Agrícola', event)">Postularme a esta oferta</button>
+                        </div>
+                        <div class="job-meta">
+                            <span>+10 años exp.</span>
+                            <span>Ver más →</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="oval-controls">
+                    <button class="ctrl-btn" id="pauseBtn" onclick="toggleOrbit()">⏸ Pausar </button>
+                    <button class="ctrl-btn" onclick="stepOrbit(-1)">← Anterior</button>
+                    <button class="ctrl-btn" onclick="stepOrbit(1)">Siguiente →</button>
+                </div>
+                <p class="oval-hint">Pasa el ratón por encima de una oferta para pausar y haz clic para ampliar y ver todos los detalles.</p>
+            </div>
+        </section>
+
+        <!-- Formación Digital Sénior -->
+        <section id="formacion-digital" class="digital-section">
+            <div class="container">
+                <div style="text-align: right; margin-bottom: 64px;">
+                    <span class="hero-badge" style="margin-bottom: 0; color: var(--accent-hover);">Evolución Profesional y Competencias tecnológicas</span>
+                </div>
+                <h2 style="color: var(--primary); font-size: clamp(2.4rem, 5.2vw, 4.2rem); line-height: 1.15; text-align: center; width: 100%; max-width: 100%; margin: 0 0 96px;">Tu criterio marca el rumbo, la tecnología te impulsa</h2>
+                <div class="section-header" style="text-align: left; max-width: 100%; margin: 0 0 80px;">
+                    <h2>Formación Digital Sénior</h2>
+                    <p>Actualiza tus competencias tecnológicas con talleres prácticos, sin tecnicismos y enfocados en lo que realmente piden las empresas hoy.</p>
+                </div>
+
+                <div class="itinerary-tabs-wrapper" aria-label="Itinerarios oficiales de formación">
+                    <div class="itinerary-tabs-nav" role="tablist">
+                        <button type="button" class="itinerary-tab-btn active" role="tab" aria-selected="true" onclick="switchItineraryTab('expert', this)">
+                            <span class="tab-kicker">Itinerario Oficial · Especialización</span>
+                            <span class="tab-title">Diploma Expert</span>
+                        </button>
+                        <button type="button" class="itinerary-tab-btn" role="tab" aria-selected="false" onclick="switchItineraryTab('micro', this)">
+                            <span class="tab-kicker">Itinerario Oficial · Microcrédito</span>
+                            <span class="tab-title">Microcréditos</span>
+                        </button>
+                    </div>
+
+                    <div class="itinerary-tab-panel active" id="tab-expert" role="tabpanel">
+                        <div class="tab-panel-grid">
+                            <div class="tab-panel-text">
+                                <span class="tab-panel-badge">Programa Integral de Especialización</span>
+                                <h3>Diploma Expert</h3>
+                                <p>Programa completo que combina formación presencial, trabajo autónomo y experiencia práctica en empresa para impulsar una especialización de alto impacto.</p>
+                                <a href="#contacto" class="btn btn-primary" style="margin-top: 8px;" onclick="selectProgram('formacion', 'Diploma Expert', event)">Solicitar información →</a>
+                            </div>
+                            <div class="tab-panel-metrics tab-panel-metrics--4">
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">16 ECTS</span>
+                                    <span class="tab-metric-lbl">Créditos oficiales</span>
+                                </div>
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">36 h</span>
+                                    <span class="tab-metric-lbl">Presenciales</span>
+                                </div>
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">150 h</span>
+                                    <span class="tab-metric-lbl">Dedicación</span>
+                                </div>
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">250 h</span>
+                                    <span class="tab-metric-lbl">En empresa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="itinerary-tab-panel" id="tab-micro" role="tabpanel">
+                        <div class="tab-panel-grid">
+                            <div class="tab-panel-text">
+                                <span class="tab-panel-badge">Formato Modular y Flexible</span>
+                                <h3>Microcréditos</h3>
+                                <p>Formación modular y acreditable diseñada para actualizar competencias digitales concretas con máxima flexibilidad, sin interrumpir tu actividad profesional.</p>
+                                <a href="#contacto" class="btn btn-primary" style="margin-top: 8px;" onclick="selectProgram('formacion', 'Microcréditos', event)">Solicitar información →</a>
+                            </div>
+                            <div class="tab-panel-metrics">
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">6 ECTS</span>
+                                    <span class="tab-metric-lbl">Créditos oficiales acreditables</span>
+                                </div>
+                                <div class="tab-metric-item">
+                                    <span class="tab-metric-num">25 h</span>
+                                    <span class="tab-metric-lbl">Duración total del módulo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="digital-grid">
+                    <div class="digital-card">
+                        <span class="digital-tag">Productividad · Nivel Práctico</span>
+                        <h3>IA Generativa Aplicada al Trabajo</h3>
+                        <p>Aprende a utilizar herramientas de inteligencia artificial para redactar informes, analizar datos, preparar presentaciones y ahorrar horas cada semana.</p>
+                        <div class="digital-meta">
+                            <span>⏱ 12 horas · Online</span>
+                            <a href="#contacto" style="color: var(--accent-hover);" onclick="selectProgram('formacion', 'IA Generativa Aplicada al Trabajo', event)">Solicitar info →</a>
+                        </div>
+                    </div>
+                    <div class="digital-card">
+                        <span class="digital-tag">Entornos Híbridos</span>
+                        <h3>Herramientas Colaborativas y Nube</h3>
+                        <p>Domina Microsoft 365, Google Workspace, Teams, Zoom y la gestión de proyectos en la nube para liderar equipos distribuidos con soltura.</p>
+                        <div class="digital-meta">
+                            <span>⏱ 10 horas · Híbrido</span>
+                            <a href="#contacto" style="color: var(--accent-hover);" onclick="selectProgram('formacion', 'Herramientas Colaborativas y Nube', event)">Solicitar info →</a>
+                        </div>
+                    </div>
+                    <div class="digital-card">
+                        <span class="digital-tag">Toma de Decisiones</span>
+                        <h3>Análisis de Datos y Dashboards Prácticos</h3>
+                        <p>Aprende a interpretar métricas, crear paneles visuales con Excel y Power BI y presentar información clave para respaldar decisiones estratégicas.</p>
+                        <div class="digital-meta">
+                            <span>⏱ 10 horas · Online</span>
+                            <a href="#contacto" style="color: var(--accent-hover);" onclick="selectProgram('formacion', 'Análisis de Datos y Dashboards Prácticos', event)">Solicitar info →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="unified-gradient-wrapper">
+        <!-- Hero -->
+        <section id="reinvencion" class="hero">
+            <div class="container">
+                <div style="text-align: left; margin-bottom: 24px;">
+                    <span class="hero-badge" style="margin-bottom: 0;">Empleabilidad Sénior &amp; Reinvención Profesional</span>
+                </div>
+                <div class="hero-grid">
+                    <div>
+                        <h1 style="font-size: clamp(2.8rem, 5.2vw, 4.2rem); line-height: 1.15;">Posicionamiento sénior para la siguiente etapa.</h1>
+                        <p>Acompañamos a profesionales con trayectoria a redefinir su propuesta de valor, superar los sesgos del mercado y liderar su próxima etapa laboral con confianza y estrategia.</p>
+                        <div class="hero-actions">
+                            <a href="#contacto" class="btn btn-primary">Agenda conversación</a>
+                            <a href="#bolsa" class="btn btn-outline">Ver bolsa de trabajo</a>
+                        </div>
+                    </div>
+                    <div class="hero-card">
+                        <div class="stat-item">
+                            <div class="stat-number">+20 años</div>
+                            <div class="stat-label">de criterio, resiliencia y liderazgo convertidos en una narrativa de alto impacto.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">acompañamiento personalizado adaptado a tu sector y objetivos reales.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3 pilares</div>
+                            <div class="stat-label">Claridad estratégica, visibilidad digital en LinkedIn y networking activo.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Propuesta de valor -->
+        <section id="propuesta">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Reinventarse no es empezar de cero</h2>
+                    <p>Es transformar tu historia profesional en una oferta actualizada, relevante y deseada por las organizaciones actuales.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon-box">🧭</div>
+                        <h3>Claridad y Foco</h3>
+                        <p>Identificamos tus competencias transferibles y definimos un objetivo profesional realista, evitando candidaturas dispersas que desgastan tu energía.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon-box">⚡</div>
+                        <h3>Actualización Digital</h3>
+                        <p>Optimizamos tu CV para filtros ATS y posicionamos tu perfil de LinkedIn para atraer oportunidades en el mercado oculto.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon-box">🤝</div>
+                        <h3>Confianza en Entrevistas</h3>
+                        <p>Preparamos tus respuestas frente a posibles sesgos de edad, destacando resultados medibles, agilidad mental y capacidad de adaptación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programas -->
+        <section id="programas" class="programs-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Programas de Empleabilidad y Reinvención</h2>
+                    <p>Elige el itinerario que mejor se adapta al momento profesional en el que te encuentras.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="service-card">
+                        <h3>1. Auditoría de Carrera y Propuesta de Valor</h3>
+                        <p>Ideal si necesitas claridad sobre hacia dónde dirigir tu siguiente paso laboral o cómo emprender un giro de sector.</p>
+                        <ul>
+                            <li>Análisis de trayectoria, logros y competencias clave</li>
+                            <li>Definición de roles objetivo y sectores en crecimiento</li>
+                            <li>Hoja de ruta personalizada de 90 días</li>
+                        </ul>
+                        <div class="service-card-footer">
+                            <a href="#contacto" class="service-arrow-link" aria-label="Solicitar Auditoría de Carrera y Propuesta de Valor" onclick="selectProgram('reinvención', '1. Auditoría de Carrera y Propuesta de Valor', event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"></path><path d="M9 6h9v9"></path></svg></a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <h3>2. Marca Personal, CV y LinkedIn Sénior</h3>
+                        <p>Convierte tu perfil digital en un escaparate moderno que comunique liderazgo, vigencia y resultados.</p>
+                        <ul>
+                            <li>Redacción de CV de impacto optimizado para ATS</li>
+                            <li>Optimización integral de perfil de LinkedIn</li>
+                            <li>Estrategia de contenidos y visibilidad profesional</li>
+                        </ul>
+                        <div class="service-card-footer">
+                            <a href="#contacto" class="service-arrow-link" aria-label="Solicitar Marca Personal, CV y LinkedIn Sénior" onclick="selectProgram('linkedin', '2. Marca Personal, CV y LinkedIn Sénior', event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"></path><path d="M9 6h9v9"></path></svg></a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <h3>3. Networking Estratégico y Mercado Oculto</h3>
+                        <p>Aprende a conectar con decisores y headhunters sin depender únicamente de los portales de empleo tradicionales.</p>
+                        <ul>
+                            <li>Mapeo de empresas objetivo y contactos clave</li>
+                            <li>Plantillas de mensajes para acercamiento genuino</li>
+                            <li>Seguimiento estructurado de oportunidades</li>
+                        </ul>
+                        <div class="service-card-footer">
+                            <a href="#contacto" class="service-arrow-link" aria-label="Solicitar Networking Estratégico y Mercado Oculto" onclick="selectProgram('búsqueda', '3. Networking Estratégico y Mercado Oculto', event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"></path><path d="M9 6h9v9"></path></svg></a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <h3>4. Preparación de Entrevistas Ejecutivas</h3>
+                        <p>Entrena tu discurso con simulaciones reales para defender tu experiencia y tu propuesta salarial con seguridad.</p>
+                        <ul>
+                            <li>Simulacros de entrevista por competencias</li>
+                            <li>Estrategia ante objeciones o brechas laborales</li>
+                            <li>Negociación de condiciones y plan de 100 días</li>
+                        </ul>
+                        <div class="service-card-footer">
+                            <a href="#contacto" class="service-arrow-link" aria-label="Solicitar Preparación de Entrevistas Ejecutivas" onclick="selectProgram('entrevistas', '4. Preparación de Entrevistas Ejecutivas', event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"></path><path d="M9 6h9v9"></path></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section id="testimonios">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Historias de Reinvención</h2>
+                    <p>Profesionales que transformaron una etapa de transición en su mejor oportunidad laboral.</p>
+                </div>
+            </div>
+            <div class="testimonials-marquee" aria-label="Carrusel de historias de reinvención">
+                <div class="testimonials-track">
+                    <div class="testimonial-card">
+                        <p class="quote">“Pensaba que a los 54 años el mercado ya no valoraba mi perfil. En dos meses redefiní mi propuesta y lidero un proyecto de transformación.”</p>
+                        <div class="author">Carlos M.</div>
+                        <div class="role">Director de Operaciones · 54 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“El enfoque práctico para LinkedIn y entrevistas me devolvió la seguridad. Dejé de enviar CVs a ciegas y ahora tengo conversaciones reales.”</p>
+                        <div class="author">Elena R.</div>
+                        <div class="role">Consultora de RR. HH. · 49 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Pasé de un rol corporativo rígido a un proyecto de interim management con total autonomía. Ha sido la mejor decisión de mi carrera.”</p>
+                        <div class="author">Javier T.</div>
+                        <div class="role">Interim CFO · 58 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Tras 22 años en banca, me sentía perdida al cambiar de sector. Gracias al taller de marca personal ahora asesoro a pymes en expansión.”</p>
+                        <div class="author">Marta G.</div>
+                        <div class="role">Asesora Financiera · 51 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Creía que la inteligencia artificial no era para mí. Hoy la uso a diario y he conseguido un puesto remoto como Project Manager.”</p>
+                        <div class="author">Luis A.</div>
+                        <div class="role">Project Manager · 56 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Reenfocar mi trayectoria me permitió entrar en un consejo asesor. Hoy aporto mi experiencia industrial con la flexibilidad que buscaba.”</p>
+                        <div class="author">Isabel V.</div>
+                        <div class="role">Consejera Asesora · 60 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“En pocas sesiones estructuré mis logros y perdí el miedo a los filtros ATS. Recibí dos ofertas directivas en menos de diez semanas.”</p>
+                        <div class="author">Roberto D.</div>
+                        <div class="role">Director Comercial B2B · 53 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Descubrí que mi experiencia en calidad era un tesoro para el sector salud. Logré un giro profesional sin renunciar a mi salario.”</p>
+                        <div class="author">Patricia S.</div>
+                        <div class="role">Directora de Calidad · 48 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Pensaba que a los 54 años el mercado ya no valoraba mi perfil. En dos meses redefiní mi propuesta y lidero un proyecto de transformación.”</p>
+                        <div class="author">Carlos M.</div>
+                        <div class="role">Director de Operaciones · 54 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“El enfoque práctico para LinkedIn y entrevistas me devolvió la seguridad. Dejé de enviar CVs a ciegas y ahora tengo conversaciones reales.”</p>
+                        <div class="author">Elena R.</div>
+                        <div class="role">Consultora de RR. HH. · 49 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Pasé de un rol corporativo rígido a un proyecto de interim management con total autonomía. Ha sido la mejor decisión de mi carrera.”</p>
+                        <div class="author">Javier T.</div>
+                        <div class="role">Interim CFO · 58 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Tras 22 años en banca, me sentía perdida al cambiar de sector. Gracias al taller de marca personal ahora asesoro a pymes en expansión.”</p>
+                        <div class="author">Marta G.</div>
+                        <div class="role">Asesora Financiera · 51 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Creía que la inteligencia artificial no era para mí. Hoy la uso a diario y he conseguido un puesto remoto como Project Manager.”</p>
+                        <div class="author">Luis A.</div>
+                        <div class="role">Project Manager · 56 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Reenfocar mi trayectoria me permitió entrar en un consejo asesor. Hoy aporto mi experiencia industrial con la flexibilidad que buscaba.”</p>
+                        <div class="author">Isabel V.</div>
+                        <div class="role">Consejera Asesora · 60 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“En pocas sesiones estructuré mis logros y perdí el miedo a los filtros ATS. Recibí dos ofertas directivas en menos de diez semanas.”</p>
+                        <div class="author">Roberto D.</div>
+                        <div class="role">Director Comercial B2B · 53 años</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="quote">“Descubrí que mi experiencia en calidad era un tesoro para el sector salud. Logré un giro profesional sin renunciar a mi salario.”</p>
+                        <div class="author">Patricia S.</div>
+                        <div class="role">Directora de Calidad · 48 años</div>
+                    </div>
+                </div>
+            </div>
+            <p class="testimonials-hint">Pasa el ratón por encima de cualquier historia para pausar y leer con calma.</p>
+        </section>
+
+        </div>
+
+        <!-- Contacto -->
+        <section id="contacto" class="section-alt">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h2>¿Listo para dar el siguiente paso?</h2>
+                        <p>Solicita una sesión inicial sin compromiso o postúlate a una de las ofertas de nuestra bolsa de trabajo sénior.</p>
+                        <p><strong>Email:</strong> hola@talentosenior.com<br>
+                        <strong>Modalidad:</strong> Online y presencial</p>
+                    </div>
+                    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="ana@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="objetivo">¿Cuál es tu objetivo principal?</label>
+                            <select id="objetivo" name="objetivo" required>
+                                <option value="">Selecciona una opción...</option>
+                                <option value="búsqueda">Encontrar un nuevo empleo</option>
+                                <option value="bolsa">Postularme a una oferta de la bolsa</option>
+                                <option value="reinvención">Reinventarme o cambiar de sector</option>
+                                <option value="linkedin">Mejorar mi CV y LinkedIn</option>
+                                <option value="formacion">Formación Digital</option>
+                                <option value="entrevistas">Preparar entrevistas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Cuéntame brevemente tu momento actual</label>
+                            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Opcional..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar solicitud</button>
+                        <div class="form-message" id="formMessage">
+                            ¡Gracias por escribir! Hemos recibido tu solicitud (simulación local). Recuerda conectar este formulario a tu servicio de correo o backend favorito.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="job-overlay" id="jobOverlay" onclick="closeJobCard()"></div>
+    <div class="job-modal" id="jobModal" role="dialog" aria-modal="true"></div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Talento Sénior. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const messageBox = document.getElementById('formMessage');
+            messageBox.style.display = 'block';
+            document.getElementById('contactForm').reset();
+        }
+
+        // Lógica del óvalo giratorio de la Bolsa de Trabajo (velocidad lenta y pausada)
+        const cards = Array.from(document.querySelectorAll('.job-orbit-card'));
+        let visibleCards = [...cards];
+        let angleOffset = 0;
+        let isPaused = false;
+        let isHovered = false;
+        const speed = 0.0006;
+
+        function getRadii() {
+            const width = window.innerWidth;
+            if (width <= 600) {
+                return { rx: Math.min(width * 0.37, 180), ry: 72 };
+            } else if (width <= 900) {
+                return { rx: 295, ry: 90 };
+            }
+            return { rx: 440, ry: 128 };
+        }
+
+        let expandedCard = null;
+
+        function positionCards() {
+            const { rx, ry } = getRadii();
+            const total = visibleCards.length;
+
+            if (total === 0) return;
+
+            if (total === 1) {
+                const card = visibleCards[0];
+                card.style.transform = 'translate(0px, 0px)';
+                card.style.opacity = '1';
+                card.style.zIndex = 22;
+                return;
+            }
+
+            let frontCard = null;
+            let maxDepth = -1;
+
+            visibleCards.forEach((card, index) => {
+                if (card.classList.contains('expanded')) return;
+                const angle = angleOffset + (index / total) * Math.PI * 2;
+                const x = Math.cos(angle) * rx;
+                const y = Math.sin(angle) * ry;
+                const depth = (Math.sin(angle) + 1) / 2; // 0 (atrás) a 1 (delante)
+
+                const opacity = 0.22 + Math.pow(depth, 1.35) * 0.78;
+                const zIndex = Math.round(depth * 1000) + 2;
+
+                card.classList.toggle('is-front', depth > 0.78);
+                card.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+                card.style.opacity = opacity.toFixed(3);
+                card.style.zIndex = zIndex;
+
+                if (depth > maxDepth) {
+                    maxDepth = depth;
+                    frontCard = card;
+                }
+            });
+
+            if (frontCard) {
+                frontCard.classList.add('is-front');
+            }
+        }
+
+        function animateOrbit() {
+            if (!isPaused && !isHovered && !expandedCard && visibleCards.length > 1) {
+                angleOffset += speed;
+            }
+            positionCards();
+            requestAnimationFrame(animateOrbit);
+        }
+
+        function toggleOrbit() {
+            isPaused = !isPaused;
+            document.getElementById('pauseBtn').textContent = isPaused ? '▶ Reanudar óvalo' : '⏸ Pausar óvalo';
+        }
+
+        function stepOrbit(direction) {
+            if (visibleCards.length <= 1) return;
+            const step = (Math.PI * 2) / visibleCards.length;
+            angleOffset += direction * step;
+            positionCards();
+        }
+
+        function applyFilters() {
+            const mod = document.getElementById('filterModalidad').value;
+            const sec = document.getElementById('filterSector').value;
+            const ubi = document.getElementById('filterUbicacion').value;
+
+            visibleCards = [];
+            cards.forEach(card => {
+                const matchMod = !mod || card.dataset.modalidad === mod;
+                const matchSec = !sec || card.dataset.sector === sec;
+                const matchUbi = !ubi || card.dataset.ubicacion === ubi;
+
+                if (matchMod && matchSec && matchUbi) {
+                    card.classList.remove('is-filtered-out');
+                    visibleCards.push(card);
+                } else {
+                    card.classList.add('is-filtered-out');
+                }
+            });
+
+            angleOffset = 0;
+            const countEl = document.getElementById('filterCount');
+            countEl.innerHTML = `Mostrando <strong>${visibleCards.length}</strong> de ${cards.length} oportunidades activas`;
+
+            const noRes = document.getElementById('noResultsMsg');
+            if (visibleCards.length === 0) {
+                noRes.classList.add('active');
+            } else {
+                noRes.classList.remove('active');
+            }
+
+            positionCards();
+        }
+
+        function resetFilters() {
+            document.getElementById('filterModalidad').value = '';
+            document.getElementById('filterSector').value = '';
+            document.getElementById('filterUbicacion').value = '';
+            applyFilters();
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => { isHovered = true; });
+            card.addEventListener('mouseleave', () => { isHovered = false; });
+        });
+
+        function renderJobModal(card) {
+            const modal = document.getElementById('jobModal');
+            const list = visibleCards.length > 0 ? visibleCards : cards;
+            const currentIndex = list.indexOf(card);
+            const hasMultiple = list.length > 1;
+            const counterText = currentIndex >= 0 ? `${currentIndex + 1} / ${list.length}` : '';
+
+            modal.innerHTML = `
+                ${card.innerHTML}
+                <div class="job-modal-nav">
+                    <button type="button" class="job-modal-nav-btn" aria-label="Oferta anterior" onclick="navigateJobModal(-1, event)" ${hasMultiple ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"></path></svg></button>
+                    <button type="button" class="job-modal-nav-btn" aria-label="Oferta siguiente" onclick="navigateJobModal(1, event)" ${hasMultiple ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"></path></svg></button>
+                    <span class="job-modal-counter">${counterText}</span>
+                </div>
+            `;
+        }
+
+        function openJobCard(card, event) {
+            if (event) event.stopPropagation();
+            expandedCard = card;
+            renderJobModal(card);
+            const modal = document.getElementById('jobModal');
+            modal.classList.add('active');
+            document.getElementById('jobOverlay').classList.add('active');
+        }
+
+        function navigateJobModal(direction, event) {
+            if (event) event.stopPropagation();
+            const list = visibleCards.length > 0 ? visibleCards : cards;
+            if (list.length <= 1 || !expandedCard) return;
+
+            let idx = list.indexOf(expandedCard);
+            if (idx === -1) idx = 0;
+            const nextIdx = (idx + direction + list.length) % list.length;
+            expandedCard = list[nextIdx];
+            renderJobModal(expandedCard);
+        }
+
+        function closeJobCard(event) {
+            if (event) event.stopPropagation();
+            expandedCard = null;
+            const modal = document.getElementById('jobModal');
+            modal.classList.remove('active');
+            document.getElementById('jobOverlay').classList.remove('active');
+        }
+
+        function selectProgram(optionValue, programTitle, event) {
+            if (event) event.preventDefault();
+            const select = document.getElementById('objetivo');
+            const textarea = document.getElementById('mensaje');
+            if (select) select.value = optionValue;
+            if (textarea) textarea.value = `Me interesa información sobre el programa: ${programTitle}.`;
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applyJob(jobTitle, event) {
+            if (event) event.stopPropagation();
+            closeJobCard();
+            const select = document.getElementById('objetivo');
+            const textarea = document.getElementById('mensaje');
+            select.value = 'bolsa';
+            textarea.value = `Me interesa postularme a la oferta de: ${jobTitle}.`;
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!expandedCard) return;
+            if (e.key === 'Escape') {
+                closeJobCard();
+            } else if (e.key === 'ArrowLeft') {
+                navigateJobModal(-1);
+            } else if (e.key === 'ArrowRight') {
+                navigateJobModal(1);
+            }
+        });
+
+        window.addEventListener('resize', positionCards);
+        animateOrbit();
+
+        function switchItineraryTab(tabId, btn) {
+            document.querySelectorAll('.itinerary-tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.itinerary-tab-panel').forEach(p => {
+                p.classList.remove('active');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
